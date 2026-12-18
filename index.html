@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#214d3d">
+  <title>Parkside | A little space. A better day.</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body class="logged-out">
+  <aside class="sidebar">
+    <a class="brand" href="./" aria-label="Parkside home"><span class="brand-mark">p<span>•</span></span>parkside<span class="brand-dot">.</span></a>
+    <div class="workspace-label">YOUR EVERYDAY PARKING</div>
+    <nav aria-label="Main navigation">
+      <button class="nav-item active" data-view="explore"><span aria-hidden="true">⌕</span> Find a space <span class="nav-arrow">↗</span></button>
+      <button class="nav-item" data-view="bookings"><span aria-hidden="true">▤</span> My bookings <span id="booking-count" class="count">0</span></button>
+      <button class="nav-item" data-view="listings"><span aria-hidden="true">▦</span> My listings</button>
+    </nav>
+    <div class="sidebar-promo">
+      <span class="promo-icon" aria-hidden="true">P ↗</span>
+      <h3>Your space.<br>Your side income.</h3>
+      <p>Out for the day? Let your parking spot pay for it.</p>
+      <button class="text-button" data-action="list">Become a Parker <span>↗</span></button>
+    </div>
+    <button class="help-button" data-action="how"><span aria-hidden="true">ⓘ</span> How Parkside works</button>
+    <div class="sidebar-bottom"><span class="status-dot"></span> A little less circling. A lot more living.</div>
+  </aside>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="breadcrumb">Your city, a little closer <span> / </span><strong id="page-label">Find a space</strong></div>
+      <div class="header-actions">
+        <button class="host-button" data-action="list">List your space <span>+</span></button>
+        <button class="profile-button" id="profile-button"><span class="avatar" id="avatar">↗</span><span id="profile-label">Log in</span></button>
+        <button class="logout-button" id="logout-button" hidden>Log out</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="login-view" class="login-page" aria-labelledby="login-heading">
+        <div class="login-intro">
+          <div class="eyebrow muted">YOUR NEXT STOP STARTS HERE</div>
+          <h1>A little space.<br>A warmer welcome.</h1>
+          <p>Find your next parking spot or share your own. Start with a few details so your neighbours know who's arriving.</p>
+          <div class="login-benefit"><span aria-hidden="true">P</span><div><h3>One neighbourhood. More possibilities.</h3><p>Compare spaces, reserve your hours and connect with your Parker.</p></div></div>
+        </div>
+        <div class="login-card">
+          <div class="modal-icon" aria-hidden="true">↗</div>
+          <h2 id="login-heading" tabindex="-1">Welcome to Parkside.</h2>
+          <p>Enter your details to continue to your demo profile.</p>
+          <form id="login-form" class="modal-form">
+            <label>Your name<input name="name" autocomplete="name" placeholder="e.g. Alex Kumar" required maxlength="80"></label>
+            <label>Mobile number<input name="mobile" type="tel" autocomplete="tel" placeholder="e.g. +91 98765 43210" pattern="\+?[0-9 \(\)\-]{7,20}" required></label>
+            <label>Aadhaar number<input name="aadhaar" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter 12 sample digits" pattern="[0-9]{12}" minlength="12" maxlength="12" aria-describedby="aadhaar-help" required></label>
+            <small id="aadhaar-help">Use sample digits only, not your real Aadhaar. We check the 12-digit format only; this number is not saved, sent or used to verify identity.</small>
+            <p class="form-error" role="alert"></p>
+            <button class="primary-button" type="submit">Log in <span>↗</span></button>
+            <small>Demo login only. Log in again after reloading or logging out. Booking and listing contact details are saved locally; no OTP or Aadhaar verification is performed.</small>
+          </form>
+        </div>
+      </section>
+      <section id="explore-view" hidden>
+        <section class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span></span> GOOD SPACES. GREAT NEIGHBOURS.</div>
+            <h1>Less searching.<br>More <em>parking.</em></h1>
+            <p>Your neighbour's empty spot could be your perfect one.<br class="desktop-break"> Find affordable apartment parking, right when you need it.</p>
+            <div class="hero-proof"><span class="mini-avatars"><i>R</i><i>A</i><i>S</i></span><span>A smarter way to share your neighbourhood.</span></div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <span class="art-spark spark-one">✳</span><span class="art-spark spark-two">+</span>
+            <div class="parking-lot"><div class="bay bay-one"><span>P</span></div><div class="bay bay-two"><div class="car"><div class="windshield"></div><div class="car-roof"></div><div class="rear-window"></div></div></div><div class="bay bay-three"><span>P</span></div></div>
+            <div class="art-tag"><span class="tag-check">✓</span><div>Your spot is waiting<small>Pull in. Breathe out.</small></div></div>
+            <span class="art-pin">P</span>
+          </div>
+        </section>
+
+        <form class="search-panel" id="search-form">
+          <label class="search-location"><span class="field-label">WHERE ARE YOU HEADED?</span><span class="input-with-icon"><span aria-hidden="true">⌕</span><input id="location" type="search" placeholder="Search an area or apartment" autocomplete="off"></span></label>
+          <label><span class="field-label">PARKING DATE</span><input type="date" id="search-date" required></label>
+          <label><span class="field-label">FROM</span><input type="time" id="search-start" value="10:00" required></label>
+          <label><span class="field-label">UNTIL</span><input type="time" id="search-end" value="18:00" required></label>
+          <button type="submit" class="primary-button search-button">Find parking <span>↗</span></button>
+          <p id="search-error" class="form-error" role="alert"></p>
+        </form>
+
+        <div class="section-heading">
+          <div><div class="eyebrow muted">A SPOT FOR EVERY PLAN</div><h2>Park easy. Pay less.</h2><p id="results-description" aria-live="polite"></p></div>
+          <div class="result-controls"><label class="price-filter">Max / hr <select id="max-price" aria-label="Maximum hourly price"><option value="">Any price</option><option value="30">₹30</option><option value="50">₹50</option><option value="100">₹100</option></select></label><label class="sort-control"><span>Sort by:</span><select id="sort" aria-label="Sort parking spaces"><option value="recommended">Recommended</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option></select></label></div>
+        </div>
+        <div class="cards" id="spaces" aria-live="polite"></div>
+        <section class="bottom-banner"><span class="banner-symbol" aria-hidden="true">↔</span><div><h3>Good for your wallet. Better for your neighbourhood.</h3><p>More shared spaces. Fewer cars going in circles. Everybody wins.</p></div><button class="text-button" data-action="how">Meet Parkside <span>↗</span></button></section>
+      </section>
+
+      <section id="bookings-view" hidden><div class="page-heading"><div class="eyebrow muted">ALL SET FOR YOUR NEXT STOP</div><h1>My bookings<span>.</span></h1><p>Your reserved spaces and Parker contact details, in one place.</p></div><div id="bookings-list" class="record-list"></div></section>
+      <section id="listings-view" hidden><div class="page-heading"><div class="eyebrow muted">MAKE ROOM FOR A LITTLE EXTRA</div><h1>My listings<span>.</span></h1><p>Parking spaces you've shared with your neighbourhood.</p><button class="primary-button" data-action="list">List a space +</button></div><div id="listings-list" class="record-list"></div></section>
+      <footer><span class="footer-brand">parkside.</span><span>Made for neighbours. Built around you.</span><span class="demo-label">UI demo · Data saved on this browser only</span></footer>
+    </main>
+  </div>
+
+  <dialog id="listing-dialog" class="wide-dialog">
+    <button class="close-button" data-close aria-label="Close dialog">×</button>
+    <div class="eyebrow muted">EMPTY SPACE. EXTRA POSSIBILITIES.</div><h2>Become a Parker.</h2><p>Set your hours, choose your price, and share your spot.</p>
+    <form id="listing-form" class="modal-form">
+      <div class="form-row"><label>Your name<input name="name" autocomplete="name" required maxlength="80"></label><label>Mobile number<input name="mobile" type="tel" autocomplete="tel" pattern="\+?[0-9 \(\)\-]{7,20}" placeholder="+91 98765 43210" required></label></div>
+      <label>Apartment name<input name="apartment" placeholder="e.g. Greenview Apartments" required maxlength="100"></label>
+      <label>Area / neighbourhood<input name="area" placeholder="e.g. Indiranagar, Bengaluru" required maxlength="100"></label>
+      <div class="form-row"><label>Latitude<input name="latitude" type="number" step="any" min="-90" max="90" placeholder="12.9716" required></label><label>Longitude<input name="longitude" type="number" step="any" min="-180" max="180" placeholder="77.5946" required></label></div>
+      <div class="form-row"><label>Available date<input name="date" id="listing-date" type="date" required></label><label>Hourly rate (₹)<input name="rate" type="number" min="1" max="10000" step="1" placeholder="40" required></label></div>
+      <div class="form-row"><label>Available from<input name="start" type="time" value="10:00" required></label><label>Available until<input name="end" type="time" value="18:00" required></label></div>
+      <label class="checkbox-label"><input name="covered" type="checkbox" checked> Covered parking</label>
+      <p class="form-error" role="alert"></p>
+      <button class="primary-button" type="submit">Publish my space <span>↗</span></button>
+      <small>Demo only: your listing stays on this browser. Your mobile is shown in local booking details.</small>
+    </form>
+  </dialog>
+
+  <dialog id="booking-dialog">
+    <button class="close-button" data-close aria-label="Close dialog">×</button>
+    <div class="modal-icon">P</div><div class="eyebrow muted">ONE LESS THING TO WORRY ABOUT</div><h2>Your next parking spot.</h2>
+    <div id="booking-summary"></div>
+    <p class="form-error" id="booking-error" role="alert"></p>
+    <button class="primary-button full-width" id="confirm-booking">Confirm reservation <span>↗</span></button>
+    <p class="fine-print">Demo reservation only. No payment is collected and no real space is reserved.</p>
+  </dialog>
+
+  <dialog id="how-dialog">
+    <button class="close-button" data-close aria-label="Close dialog">×</button>
+    <div class="eyebrow muted">A LITTLE SPACE GOES A LONG WAY</div><h2>Meet your new parking plan.</h2>
+    <div class="how-step"><span>01</span><div><h3>Find your fit</h3><p>Choose your date and hours. Compare apartment spaces and hourly rates.</p></div></div>
+    <div class="how-step"><span>02</span><div><h3>Make yourself known</h3><p>Add your name and mobile so your Parker knows who's arriving.</p></div></div>
+    <div class="how-step"><span>03</span><div><h3>Pull in, stress out</h3><p>Reserve your spot and find your Parker's contact details in My bookings.</p></div></div>
+    <p class="fine-print">Have a space? Select “List your space” to set your location, hours and price. This prototype uses local browser storage, with no live accounts, payments, maps, or messaging.</p>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
